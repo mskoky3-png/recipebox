@@ -1,0 +1,15 @@
+[
+  { "id": "ing_hovezi_mlete", "name": "Hovězí mleté maso", "aisle": "maso", "unit": "g", "pricePerUnit": 0.24, "isPantryStaple": false },
+  { "id": "ing_kureci_prsa", "name": "Kuřecí prsa", "aisle": "maso", "unit": "g", "pricePerUnit": 0.22, "isPantryStaple": false },
+  { "id": "ing_cibule", "name": "Cibule žlutá", "aisle": "zelenina", "unit": "g", "pricePerUnit": 0.03, "isPantryStaple": false },
+  { "id": "ing_mrkev", "name": "Mrkev", "aisle": "zelenina", "unit": "g", "pricePerUnit": 0.035, "isPantryStaple": false },
+  { "id": "ing_cesnek", "name": "Česnek", "aisle": "zelenina", "unit": "g", "pricePerUnit": 0.16, "isPantryStaple": false },
+  { "id": "ing_rajcata_krajena", "name": "Krájená rajčata v plechovce", "aisle": "trvanlive", "unit": "g", "pricePerUnit": 0.09, "isPantryStaple": false },
+  { "id": "ing_spagety", "name": "Špagety", "aisle": "trvanlive", "unit": "g", "pricePerUnit": 0.08, "isPantryStaple": false },
+  { "id": "ing_ryze_basmati", "name": "Rýže basmati", "aisle": "trvanlive", "unit": "g", "pricePerUnit": 0.09, "isPantryStaple": false },
+  { "id": "ing_smetana_33", "name": "Smetana ke šlehání 33 %", "aisle": "mlecne", "unit": "ml", "pricePerUnit": 0.18, "isPantryStaple": false },
+  { "id": "ing_maslo", "name": "Máslo", "aisle": "mlecne", "unit": "g", "pricePerUnit": 0.26, "isPantryStaple": false },
+  { "id": "ing_olivovy_olej", "name": "Olivový olej", "aisle": "koreni", "unit": "ml", "pricePerUnit": 0.35, "isPantryStaple": true },
+  { "id": "ing_sul", "name": "Sůl", "aisle": "koreni", "unit": "g", "pricePerUnit": 0.02, "isPantryStaple": true },
+  { "id": "ing_pepr", "name": "Černý pepř", "aisle": "koreni", "unit": "g", "pricePerUnit": 0.4, "isPantryStaple": true }
+]

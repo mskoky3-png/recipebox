@@ -1,0 +1,53 @@
+[
+  {
+    "id": "rec_bolognese",
+    "title": "Domácí špagety Bolognese",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["italska", "klasika"],
+    "prepTimeMinutes": 45,
+    "defaultServings": 4,
+    "imageKey": "bolognese",
+    "ingredients": [
+      { "ingredientId": "ing_hovezi_mlete", "amount": 500 },
+      { "ingredientId": "ing_cibule", "amount": 150, "note": "nakrájená nadrobno" },
+      { "ingredientId": "ing_mrkev", "amount": 150, "note": "nastrouhaná najemno" },
+      { "ingredientId": "ing_cesnek", "amount": 15, "note": "na tenké plátky" },
+      { "ingredientId": "ing_rajcata_krajena", "amount": 400 },
+      { "ingredientId": "ing_spagety", "amount": 400 },
+      { "ingredientId": "ing_olivovy_olej", "amount": 20 },
+      { "ingredientId": "ing_sul", "amount": 5 },
+      { "ingredientId": "ing_pepr", "amount": 2 }
+    ],
+    "steps": [
+      "Na olivovém oleji pomalu orestuj nakrájenou cibuli a nastrouhanou mrkev do měkka.",
+      "Přidej mleté hovězí maso, osol, opepři a zprudka ho zatáhni, až zhnědne.",
+      "Vhoď česnek, po minutě přilij krájená rajčata a nech omáčku 25 minut probublávat.",
+      "Uvař špagety v osolené vodě al dente a promíchej je přímo s horkou omáčkou."
+    ]
+  },
+  {
+    "id": "rec_kure_smetana",
+    "title": "Česnekové kuře na smetaně s rýží",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["rychlovka", "do-30-min"],
+    "prepTimeMinutes": 25,
+    "defaultServings": 4,
+    "imageKey": "kure_smetana",
+    "ingredients": [
+      { "ingredientId": "ing_kureci_prsa", "amount": 600, "note": "na nudličky" },
+      { "ingredientId": "ing_cibule", "amount": 100, "note": "nadrobno" },
+      { "ingredientId": "ing_cesnek", "amount": 20, "note": "prolisovaný" },
+      { "ingredientId": "ing_smetana_33", "amount": 250 },
+      { "ingredientId": "ing_maslo", "amount": 30 },
+      { "ingredientId": "ing_ryze_basmati", "amount": 320 },
+      { "ingredientId": "ing_sul", "amount": 5 },
+      { "ingredientId": "ing_pepr", "amount": 2 }
+    ],
+    "steps": [
+      "Propláchni rýži basmati a dej ji vařit do osolené vody.",
+      "Na másle orestuj cibuli, přidej osolené a opepřené kuřecí nudličky a opeč je dozlatova.",
+      "Krátce přidej česnek, zalij smetanou a na mírném plameni zredukuj do husté omáčky.",
+      "Podávej horké s čerstvě uvařenou rýží."
+    ]
+  }
+]
