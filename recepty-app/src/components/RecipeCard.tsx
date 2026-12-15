@@ -1,10 +1,11 @@
-import { Clock, Minus, Plus, Utensils } from 'lucide-react-native';
+import { Clock, Minus, Plus } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { INGREDIENTS_MAP } from '../data/catalog';
 import { colors, radii, spacing } from '../theme/tokens';
 import { MealType, Recipe } from '../types/models';
 import { calculateRecipeCost } from '../utils/shoppingEngine';
 import { formatServings } from '../utils/text';
+import { RecipeCover } from './RecipeCover';
 
 interface RecipeCardProps {
   recipe: Recipe;
@@ -21,16 +22,6 @@ const MEAL_LABELS: Record<MealType, string> = {
   svacina: 'Svačina',
 };
 
-const COVER_TINTS = ['#F5E6DF', '#EDE8DF', '#E7ECE6', '#F2E9DB'];
-
-function getCoverTint(id: string): string {
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) {
-    hash = id.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return COVER_TINTS[Math.abs(hash) % COVER_TINTS.length];
-}
-
 export function RecipeCard({
   recipe,
   planServings,
@@ -41,7 +32,6 @@ export function RecipeCard({
   const totalCost = calculateRecipeCost(recipe, INGREDIENTS_MAP);
   const perServing = Math.round(totalCost / recipe.defaultServings);
   const inPlan = planServings > 0;
-  const coverTint = getCoverTint(recipe.id);
 
   return (
     <View style={[styles.card, inPlan && styles.cardActive]}>
@@ -49,9 +39,11 @@ export function RecipeCard({
         onPress={onPress}
         style={({ pressed }) => [pressed && styles.pressed]}
       >
-        <View style={[styles.cover, { backgroundColor: coverTint }]}>
-          <Utensils size={28} color={colors.primary} strokeWidth={1.6} />
-
+        <RecipeCover
+          recipeId={recipe.id}
+          imageKey={recipe.imageKey}
+          height={120}
+        >
           <View style={styles.coverBadges}>
             <View style={styles.metaPill}>
               <Clock size={12} color={colors.textPrimary} />
@@ -64,7 +56,7 @@ export function RecipeCard({
               <Text style={styles.pricePillText}>~{perServing} Kč / porce</Text>
             </View>
           </View>
-        </View>
+        </RecipeCover>
 
         <View style={styles.body}>
           <View style={styles.mealRow}>
@@ -147,12 +139,6 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.78,
-  },
-  cover: {
-    height: 120,
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
   },
   coverBadges: {
     position: 'absolute',

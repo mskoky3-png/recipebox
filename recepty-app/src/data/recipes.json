@@ -3,7 +3,7 @@
     "id": "rec_bolognese",
     "title": "Domácí špagety Bolognese",
     "mealTypes": ["obed", "vecere"],
-    "tags": ["italska", "klasika"],
+    "tags": ["italska", "klasika", "hovezi"],
     "prepTimeMinutes": 45,
     "defaultServings": 4,
     "imageKey": "bolognese",
@@ -29,7 +29,7 @@
     "id": "rec_kure_smetana",
     "title": "Česnekové kuře na smetaně s rýží",
     "mealTypes": ["obed", "vecere"],
-    "tags": ["rychlovka", "do-30-min"],
+    "tags": ["rychlovka", "do-30-min", "kureci"],
     "prepTimeMinutes": 25,
     "defaultServings": 4,
     "imageKey": "kure_smetana",
@@ -48,6 +48,476 @@
       "Na másle orestuj cibuli, přidej osolené a opepřené kuřecí nudličky a opeč je dozlatova.",
       "Krátce přidej česnek, zalij smetanou a na mírném plameni zredukuj do husté omáčky.",
       "Podávej horké s čerstvě uvařenou rýží."
+    ]
+  },
+  {
+    "id": "rec_aglio_olio",
+    "title": "Špagety Aglio e Olio s parmazánem",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["italska", "rychlovka", "levne", "bezmasa"],
+    "prepTimeMinutes": 15,
+    "defaultServings": 2,
+    "imageKey": "aglio_olio",
+    "ingredients": [
+      { "ingredientId": "ing_spagety", "amount": 220 },
+      { "ingredientId": "ing_cesnek", "amount": 20, "note": "na tenké plátky" },
+      { "ingredientId": "ing_parmazan", "amount": 40, "note": "najemno nastrouhaný" },
+      { "ingredientId": "ing_petrzelka", "amount": 15, "note": "nasekaná" },
+      { "ingredientId": "ing_olivovy_olej", "amount": 40 },
+      { "ingredientId": "ing_chilli", "amount": 2 },
+      { "ingredientId": "ing_sul", "amount": 4 }
+    ],
+    "steps": [
+      "Dej vařit špagety do dobře osolené vody al dente.",
+      "Na mírném plameni rozehřej olivový olej a pomalu na něm provoň plátky česneku se špetkou chilli (nesmí zhnědnout).",
+      "Přendej špagety rovnou z hrnce na pánev spolu s trochou vody z těstovin a energicky promíchej, až vznikne lesklá emulze.",
+      "Odstav z plotny, vmíchej nasekanou petrželku a parmazán."
+    ]
+  },
+  {
+    "id": "rec_losos_kopr_bataty",
+    "title": "Pečený losos s koprovou omáčkou a batáty",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["ryba", "zdrave", "bezlepku"],
+    "prepTimeMinutes": 35,
+    "defaultServings": 2,
+    "imageKey": "losos_kopr_bataty",
+    "ingredients": [
+      { "ingredientId": "ing_losos", "amount": 320, "note": "2 porce s kůží" },
+      { "ingredientId": "ing_bataty", "amount": 450, "note": "nakrájené na hranolky" },
+      { "ingredientId": "ing_smetana_33", "amount": 150 },
+      { "ingredientId": "ing_kopr", "amount": 15, "note": "nasekaný nadrobno" },
+      { "ingredientId": "ing_citron", "amount": 1, "note": "šťáva z poloviny" },
+      { "ingredientId": "ing_maslo", "amount": 15 },
+      { "ingredientId": "ing_olivovy_olej", "amount": 20 },
+      { "ingredientId": "ing_sul", "amount": 4 },
+      { "ingredientId": "ing_pepr", "amount": 2 }
+    ],
+    "steps": [
+      "Rozehřej troubu na 200 °C. Batátové hranolky promíchej s olivovým olejem a solí a peč 25 minut dozlatova.",
+      "Lososa osol, opepři a posledních 12 minut ho upeč na plechu vedle batátů (nebo opeč na pánvi kůží dolů).",
+      "V rendlíku rozpusť máslo, přilij smetanu, zredukuj 4 minuty a odstav.",
+      "Do omáčky vmíchej čerstvý kopr, pár kapek citronové šťávy a dochuť solí."
+    ]
+  },
+  {
+    "id": "rec_poke_losos",
+    "title": "Poke Bowl s lososem, edamame a avokádem",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["ryba", "zdrave", "do-30-min"],
+    "prepTimeMinutes": 25,
+    "defaultServings": 2,
+    "imageKey": "poke_losos",
+    "ingredients": [
+      { "ingredientId": "ing_losos", "amount": 260, "note": "na kostky" },
+      { "ingredientId": "ing_ryze_kulatozrnna", "amount": 180 },
+      { "ingredientId": "ing_edamame", "amount": 120 },
+      { "ingredientId": "ing_avokado", "amount": 1, "note": "na plátky" },
+      { "ingredientId": "ing_okurka", "amount": 150, "note": "na půlkolečka" },
+      { "ingredientId": "ing_mrkev", "amount": 100, "note": "na tenké nudličky" },
+      { "ingredientId": "ing_jarni_cibulka", "amount": 25, "note": "nasekaná" },
+      { "ingredientId": "ing_sojova_omacka", "amount": 30 },
+      { "ingredientId": "ing_citron", "amount": 1, "note": "šťáva k dochucení" }
+    ],
+    "steps": [
+      "Propláchni kulatozrnnou rýži a uvař ji doměkka. Edamame krátce spař v horké vodě (4 minuty).",
+      "Kostky lososa zlehka opeč na pánvi (nebo použij čerstvý losos v sushi kvalitě) a zakápni sójovou omáčkou.",
+      "Nakrájej okurku, mrkev, jarní cibulku a avokádo.",
+      "Do misek dej vlažnou rýži, navrch vyskládej lososa se zeleninou a zakápni zbytkem sójové omáčky a citronem."
+    ]
+  },
+  {
+    "id": "rec_kureci_kari",
+    "title": "Krémové kuřecí kari s kokosovým mlékem",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["asie", "do-30-min", "kureci"],
+    "prepTimeMinutes": 25,
+    "defaultServings": 4,
+    "imageKey": "kureci_kari",
+    "ingredients": [
+      { "ingredientId": "ing_kureci_prsa", "amount": 550, "note": "na kostky" },
+      { "ingredientId": "ing_cibule", "amount": 120, "note": "nadrobno" },
+      { "ingredientId": "ing_cesnek", "amount": 15, "note": "prolisovaný" },
+      { "ingredientId": "ing_kokosove_mleko", "amount": 400 },
+      { "ingredientId": "ing_rajcatovy_protlak", "amount": 50 },
+      { "ingredientId": "ing_ryze_basmati", "amount": 320 },
+      { "ingredientId": "ing_kari_koreni", "amount": 12 },
+      { "ingredientId": "ing_olivovy_olej", "amount": 20 },
+      { "ingredientId": "ing_sul", "amount": 5 }
+    ],
+    "steps": [
+      "Dej vařit rýži basmati do osolené vody.",
+      "Na oleji orestuj cibuli, přidej česnek, kari koření a rajčatový protlak a nech minutu rozvonět.",
+      "Vhoď kuřecí kostky, osol a ze všech stran je zprudka zatáhni.",
+      "Zalij kokosovým mlékem a na mírném plameni nech 12 minut probublávat do zhoustnutí."
+    ]
+  },
+  {
+    "id": "rec_cockova_polevka",
+    "title": "Krémová polévka z červené čočky",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["polevka", "levne", "bezmasa", "do-30-min"],
+    "prepTimeMinutes": 25,
+    "defaultServings": 4,
+    "imageKey": "cockova_polevka",
+    "ingredients": [
+      { "ingredientId": "ing_cervena_cocka", "amount": 280, "note": "propláchnutá" },
+      { "ingredientId": "ing_cibule", "amount": 120, "note": "nadrobno" },
+      { "ingredientId": "ing_mrkev", "amount": 150, "note": "na kolečka" },
+      { "ingredientId": "ing_cesnek", "amount": 15 },
+      { "ingredientId": "ing_rajcata_krajena", "amount": 400 },
+      { "ingredientId": "ing_vyvar", "amount": 900 },
+      { "ingredientId": "ing_olivovy_olej", "amount": 20 },
+      { "ingredientId": "ing_kari_koreni", "amount": 8 },
+      { "ingredientId": "ing_sul", "amount": 5 },
+      { "ingredientId": "ing_pepr", "amount": 2 }
+    ],
+    "steps": [
+      "Na olivovém oleji orestuj cibuli a mrkev, po 4 minutách přidej česnek a kari koření.",
+      "Přisyp propláchnutou červenou čočku, zalij krájenými rajčaty a vývarem.",
+      "Vař 15 minut pod pokličkou, dokud čočka a mrkev úplně nezměknou.",
+      "Rozmixuj tyčovým mixérem dohladka a dochuť solí a pepřem."
+    ]
+  },
+  {
+    "id": "rec_kremova_cesnecka",
+    "title": "Krémová bramborová česnečka s krutony",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["ceska", "polevka", "levne", "do-30-min"],
+    "prepTimeMinutes": 30,
+    "defaultServings": 4,
+    "imageKey": "kremova_cesnecka",
+    "ingredients": [
+      { "ingredientId": "ing_brambory", "amount": 500, "note": "oloupané na kostky" },
+      { "ingredientId": "ing_cibule", "amount": 100, "note": "nadrobno" },
+      { "ingredientId": "ing_cesnek", "amount": 35, "note": "větší část nahrubo, 2 stroužky nakonec" },
+      { "ingredientId": "ing_smetana_33", "amount": 150 },
+      { "ingredientId": "ing_kvaskovy_chleb", "amount": 160, "note": "na kostičky na krutony" },
+      { "ingredientId": "ing_maslo", "amount": 30 },
+      { "ingredientId": "ing_vyvar", "amount": 1000 },
+      { "ingredientId": "ing_majoranka", "amount": 3 },
+      { "ingredientId": "ing_sul", "amount": 5 },
+      { "ingredientId": "ing_pepr", "amount": 2 }
+    ],
+    "steps": [
+      "Na másle nech zesklovatět cibuli, přidej většinu česneku a po minutě kostky brambor.",
+      "Zalij vývarem, osol, opepři a vař 18 minut do měkka.",
+      "Mezitím nasucho nebo na kapce másla opeč kostičky kváskového chleba dozlatova.",
+      "Polévku rozmixuj, zjemni smetanou, přidej zbytek čerstvého prolisovaného česneku a promnutou majoránku."
+    ]
+  },
+  {
+    "id": "rec_shakshuka",
+    "title": "Shakshuka s fetou a kváskovým chlebem",
+    "mealTypes": ["snidane", "vecere"],
+    "tags": ["rychlovka", "bezmasa", "do-30-min"],
+    "prepTimeMinutes": 20,
+    "defaultServings": 2,
+    "imageKey": "shakshuka",
+    "ingredients": [
+      { "ingredientId": "ing_vejce", "amount": 4 },
+      { "ingredientId": "ing_rajcata_krajena", "amount": 400 },
+      { "ingredientId": "ing_paprika", "amount": 150, "note": "na proužky" },
+      { "ingredientId": "ing_cibule", "amount": 100, "note": "nadrobno" },
+      { "ingredientId": "ing_cesnek", "amount": 10, "note": "nasekaný" },
+      { "ingredientId": "ing_feta", "amount": 60, "note": "rozdrobená" },
+      { "ingredientId": "ing_kvaskovy_chleb", "amount": 120, "note": "k namáčení" },
+      { "ingredientId": "ing_olivovy_olej", "amount": 15 },
+      { "ingredientId": "ing_sladka_paprika", "amount": 5 },
+      { "ingredientId": "ing_sul", "amount": 3 },
+      { "ingredientId": "ing_pepr", "amount": 1 }
+    ],
+    "steps": [
+      "Na olivovém oleji orestuj cibuli a proužky papriky do měkka.",
+      "Přidej česnek a sladkou papriku, vlij krájená rajčata, osol a 8 minut zredukuj.",
+      "Lžící udělej v omáčce 4 důlky, vyklepni do nich vejce, posyp fetou a pod pokličkou táhni 5–6 minut, až bílky ztuhnou.",
+      "Podávej přímo z pánve s opečeným kváskovým chlebem."
+    ]
+  },
+  {
+    "id": "rec_avokado_toast",
+    "title": "Kváskový toast s avokádem, vejcem a cottage",
+    "mealTypes": ["snidane", "svacina"],
+    "tags": ["rychlovka", "zdrave", "do-30-min"],
+    "prepTimeMinutes": 10,
+    "defaultServings": 2,
+    "imageKey": "avokado_toast",
+    "ingredients": [
+      { "ingredientId": "ing_kvaskovy_chleb", "amount": 160, "note": "2 větší krajíce" },
+      { "ingredientId": "ing_avokado", "amount": 1, "note": "zralé" },
+      { "ingredientId": "ing_vejce", "amount": 2 },
+      { "ingredientId": "ing_cottage", "amount": 120 },
+      { "ingredientId": "ing_rajcata_cerstva", "amount": 100, "note": "překrojená napůl" },
+      { "ingredientId": "ing_citron", "amount": 1, "note": "pár kapek na avokádo" },
+      { "ingredientId": "ing_sul", "amount": 2 },
+      { "ingredientId": "ing_pepr", "amount": 1 }
+    ],
+    "steps": [
+      "Opeč krajíce kváskového chleba v toustovači nebo nasucho na pánvi.",
+      "Avokádo rozmačkej vidličkou s pár kapkami citronu, solí a pepřem.",
+      "Uvař vejce naměkko (6 minut) nebo udělej rychlá volská oka.",
+      "Na teplý chléb natři avokádo, přidej lžíci cottage, vejce a cherry rajčata."
+    ]
+  },
+  {
+    "id": "rec_ovesna_kase",
+    "title": "Teplá ovesná kaše s jablkem, skořicí a tvarohem",
+    "mealTypes": ["snidane"],
+    "tags": ["sladke", "rychlovka", "levne", "do-30-min"],
+    "prepTimeMinutes": 10,
+    "defaultServings": 2,
+    "imageKey": "ovesna_kase",
+    "ingredients": [
+      { "ingredientId": "ing_ovesne_vlocky", "amount": 120 },
+      { "ingredientId": "ing_mleko", "amount": 350 },
+      { "ingredientId": "ing_jablko", "amount": 200, "note": "nastrouhané nahrubo" },
+      { "ingredientId": "ing_tvaroh_polotucny", "amount": 125 },
+      { "ingredientId": "ing_med", "amount": 20 },
+      { "ingredientId": "ing_skorice", "amount": 3 },
+      { "ingredientId": "ing_sul", "amount": 1 }
+    ],
+    "steps": [
+      "Dej vločky, mléko, špetku soli a skořici do rendlíku a za občasného míchání povař 5 minut do zhoustnutí.",
+      "Vmíchej nastrouhané jablko a krátce prohřej.",
+      "Rozděl do misek, navrch dej tvaroh a zakápni medem."
+    ]
+  },
+  {
+    "id": "rec_tvarohove_livance",
+    "title": "Vláčné tvarohové lívance s banánem",
+    "mealTypes": ["snidane", "svacina"],
+    "tags": ["sladke", "levne", "do-30-min"],
+    "prepTimeMinutes": 20,
+    "defaultServings": 2,
+    "imageKey": "tvarohove_livance",
+    "ingredients": [
+      { "ingredientId": "ing_tvaroh_polotucny", "amount": 250 },
+      { "ingredientId": "ing_vejce", "amount": 2 },
+      { "ingredientId": "ing_hladka_mouka", "amount": 90 },
+      { "ingredientId": "ing_mleko", "amount": 80 },
+      { "ingredientId": "ing_banan", "amount": 150, "note": "na kolečka navrch" },
+      { "ingredientId": "ing_recky_jogurt", "amount": 100 },
+      { "ingredientId": "ing_maslo", "amount": 15, "note": "na smažení" },
+      { "ingredientId": "ing_skorice", "amount": 2 }
+    ],
+    "steps": [
+      "V míse prošlehej tvaroh, vejce, mléko, skořici a postupně vmíchej hladkou mouku do hladkého hustšího těsta.",
+      "Na pánvi rozehřej kousek másla a na mírném plameni opékej malé lívance z každé strany asi 2 minuty dozlatova.",
+      "Podávej s řeckým jogurtem a čerstvým banánem."
+    ]
+  },
+  {
+    "id": "rec_rizoto_zampiony",
+    "title": "Krémové žampionové rizoto s parmazánem",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["italska", "bezmasa", "levne"],
+    "prepTimeMinutes": 35,
+    "defaultServings": 4,
+    "imageKey": "rizoto_zampiony",
+    "ingredients": [
+      { "ingredientId": "ing_ryze_kulatozrnna", "amount": 320 },
+      { "ingredientId": "ing_zampiony", "amount": 350, "note": "na plátky" },
+      { "ingredientId": "ing_cibule", "amount": 100, "note": "nadrobno" },
+      { "ingredientId": "ing_cesnek", "amount": 10 },
+      { "ingredientId": "ing_parmazan", "amount": 70, "note": "nastrouhaný" },
+      { "ingredientId": "ing_maslo", "amount": 50, "note": "půlka na start, půlka na zjemnění" },
+      { "ingredientId": "ing_vyvar", "amount": 1000, "note": "horký" },
+      { "ingredientId": "ing_petrzelka", "amount": 15, "note": "nasekaná" },
+      { "ingredientId": "ing_sul", "amount": 4 },
+      { "ingredientId": "ing_pepr", "amount": 2 }
+    ],
+    "steps": [
+      "Na polovině másla zprudka opeč plátky žampionů s česnekem dozlatova a dej je bokem.",
+      "Ve stejném hrnci nech zesklovatět cibuli, přisyp rýži a minutu ji za stálého míchání opékej.",
+      "Postupně po naběračkách přilévej horký vývar a míchej, dokud není rýže krémová na skus (cca 18 minut).",
+      "Odstav z plotny, vmíchej zbytek studeného másla, parmazán, opečené žampiony a nasekanou petrželku."
+    ]
+  },
+  {
+    "id": "rec_kureci_tortilla",
+    "title": "Křupavý kuřecí wrap s jogurtovým dipem",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["rychlovka", "do-30-min", "kureci"],
+    "prepTimeMinutes": 20,
+    "defaultServings": 2,
+    "imageKey": "kureci_tortilla",
+    "ingredients": [
+      { "ingredientId": "ing_kureci_prsa", "amount": 300, "note": "na nudličky" },
+      { "ingredientId": "ing_tortilla", "amount": 2 },
+      { "ingredientId": "ing_rajcata_cerstva", "amount": 100, "note": "nakrájená" },
+      { "ingredientId": "ing_okurka", "amount": 100, "note": "na nudličky" },
+      { "ingredientId": "ing_paprika", "amount": 100, "note": "na proužky" },
+      { "ingredientId": "ing_recky_jogurt", "amount": 100 },
+      { "ingredientId": "ing_cesnek", "amount": 5, "note": "do dipu" },
+      { "ingredientId": "ing_olivovy_olej", "amount": 15 },
+      { "ingredientId": "ing_sladka_paprika", "amount": 4 },
+      { "ingredientId": "ing_sul", "amount": 3 }
+    ],
+    "steps": [
+      "Kuřecí nudličky promíchej se solí, sladkou paprikou a olivovým olejem a zprudka opeč na pánvi (6–7 minut).",
+      "Smíchej řecký jogurt s prolisovaným česnekem a špetkou soli.",
+      "Tortilly krátce nahřej, potřete je dipem, vyskládej maso s čerstvou zeleninou a pevně zabal.",
+      "Pro křupavost můžeš zabalený wrap ještě minutu opéct nasucho na pánvi spojem dolů."
+    ]
+  },
+  {
+    "id": "rec_penne_kure_spenat",
+    "title": "Penne se špenátem, kuřecím a smetanou",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["italska", "rychlovka", "do-30-min", "kureci"],
+    "prepTimeMinutes": 20,
+    "defaultServings": 4,
+    "imageKey": "penne_kure_spenat",
+    "ingredients": [
+      { "ingredientId": "ing_penne", "amount": 360 },
+      { "ingredientId": "ing_kureci_prsa", "amount": 450, "note": "na kostky" },
+      { "ingredientId": "ing_spenat", "amount": 125 },
+      { "ingredientId": "ing_smetana_33", "amount": 250 },
+      { "ingredientId": "ing_cesnek", "amount": 15, "note": "na plátky" },
+      { "ingredientId": "ing_parmazan", "amount": 50, "note": "nastrouhaný" },
+      { "ingredientId": "ing_olivovy_olej", "amount": 20 },
+      { "ingredientId": "ing_sul", "amount": 5 },
+      { "ingredientId": "ing_pepr", "amount": 2 }
+    ],
+    "steps": [
+      "Dej vařit penne v osolené vodě al dente.",
+      "Na olivovém oleji zprudka opeč osolené a opepřené kuřecí kostky dozlatova, ke konci přidej česnek.",
+      "Zalij smetanou, nech 3 minuty probublávat a pak vhoď čerstvý špenát, až zavadne.",
+      "Vmíchej uvařené penne s trochou vody z těstovin a zasyp parmazánem."
+    ]
+  },
+  {
+    "id": "rec_chilli_con_carne",
+    "title": "Domácí Chilli con Carne s rýží",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["hovezi", "krabicky", "klasika"],
+    "prepTimeMinutes": 40,
+    "defaultServings": 4,
+    "imageKey": "chilli_con_carne",
+    "ingredients": [
+      { "ingredientId": "ing_hovezi_mlete", "amount": 500 },
+      { "ingredientId": "ing_fazole_cervene", "amount": 400, "note": "slité a propláchnuté" },
+      { "ingredientId": "ing_rajcata_krajena", "amount": 400 },
+      { "ingredientId": "ing_cibule", "amount": 120, "note": "nadrobno" },
+      { "ingredientId": "ing_cesnek", "amount": 15 },
+      { "ingredientId": "ing_paprika", "amount": 150, "note": "na kostičky" },
+      { "ingredientId": "ing_ryze_basmati", "amount": 320 },
+      { "ingredientId": "ing_olivovy_olej", "amount": 20 },
+      { "ingredientId": "ing_sladka_paprika", "amount": 8 },
+      { "ingredientId": "ing_chilli", "amount": 3 },
+      { "ingredientId": "ing_sul", "amount": 5 }
+    ],
+    "steps": [
+      "Na oleji orestuj cibuli a kostičky papriky, pak přidej hovězí mleté maso a zprudka ho zatáhni.",
+      "Přidej česnek, sladkou papriku, chilli a sůl, krátce promíchej a zalij krájenými rajčaty.",
+      "Pod pokličkou dus 20 minut, pak přidej červené fazole a nech ještě 10 minut spojit.",
+      "Podávej s čerstvě uvařenou rýží basmati."
+    ]
+  },
+  {
+    "id": "rec_veprove_paprika",
+    "title": "Vepřové na paprice s rýží basmati",
+    "mealTypes": ["obed"],
+    "tags": ["ceska", "klasika", "levne"],
+    "prepTimeMinutes": 45,
+    "defaultServings": 4,
+    "imageKey": "veprove_paprika",
+    "ingredients": [
+      { "ingredientId": "ing_veprova_kyta", "amount": 550, "note": "na kostky" },
+      { "ingredientId": "ing_cibule", "amount": 150, "note": "nadrobno" },
+      { "ingredientId": "ing_smetana_33", "amount": 200 },
+      { "ingredientId": "ing_ryze_basmati", "amount": 320 },
+      { "ingredientId": "ing_hladka_mouka", "amount": 25 },
+      { "ingredientId": "ing_maslo", "amount": 30 },
+      { "ingredientId": "ing_vyvar", "amount": 500 },
+      { "ingredientId": "ing_sladka_paprika", "amount": 12 },
+      { "ingredientId": "ing_sul", "amount": 5 },
+      { "ingredientId": "ing_pepr", "amount": 2 }
+    ],
+    "steps": [
+      "Na másle orestuj cibuli dozlatova, odstav z plamene a vmíchej sladkou papriku, aby nezhořkla.",
+      "Vrať na plotnu, přidej osolené a opepřené kostky masa, zatáhni je a zalij vývarem.",
+      "Dus pod pokličkou cca 30 minut doměkka (mezitím uvař rýži basmati).",
+      "Ve smetaně rozkvedlej hladkou mouku, vlij do hrnce a ještě 8 minut provař do hladké omáčky."
+    ]
+  },
+  {
+    "id": "rec_tunakovy_salat",
+    "title": "Těstovinový salát s tuňákem, fetou a okurkou",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["rychlovka", "do-30-min", "ryba", "krabicky"],
+    "prepTimeMinutes": 15,
+    "defaultServings": 2,
+    "imageKey": "tunakovy_salat",
+    "ingredients": [
+      { "ingredientId": "ing_penne", "amount": 180 },
+      { "ingredientId": "ing_tunak_konzerva", "amount": 150, "note": "slitý" },
+      { "ingredientId": "ing_okurka", "amount": 150, "note": "na kostičky" },
+      { "ingredientId": "ing_rajcata_cerstva", "amount": 150, "note": "na půlky" },
+      { "ingredientId": "ing_cervena_cibule", "amount": 40, "note": "na tenké plátky" },
+      { "ingredientId": "ing_feta", "amount": 60, "note": "na kostičky" },
+      { "ingredientId": "ing_citron", "amount": 1, "note": "šťáva z poloviny" },
+      { "ingredientId": "ing_olivovy_olej", "amount": 20 },
+      { "ingredientId": "ing_oregano", "amount": 2 },
+      { "ingredientId": "ing_sul", "amount": 2 },
+      { "ingredientId": "ing_pepr", "amount": 1 }
+    ],
+    "steps": [
+      "Uvař penne al dente, slij a nech je pár minut zchladnout.",
+      "Do větší mísy nakrájej okurku, cherry rajčata, červenou cibuli a fetu.",
+      "Přidej těstoviny a kousky tuňáka, zalij olivovým olejem a citronovou šťávou.",
+      "Dochuť oreganem, solí a pepřem a zlehka promíchej."
+    ]
+  },
+  {
+    "id": "rec_cizrna_kari",
+    "title": "Kokosové kari s cizrnou a špenátem",
+    "mealTypes": ["obed", "vecere"],
+    "tags": ["asie", "bezmasa", "levne", "do-30-min"],
+    "prepTimeMinutes": 20,
+    "defaultServings": 4,
+    "imageKey": "cizrna_kari",
+    "ingredients": [
+      { "ingredientId": "ing_cizrna_plechovka", "amount": 480, "note": "slitá" },
+      { "ingredientId": "ing_kokosove_mleko", "amount": 400 },
+      { "ingredientId": "ing_spenat", "amount": 125 },
+      { "ingredientId": "ing_rajcata_krajena", "amount": 400 },
+      { "ingredientId": "ing_cibule", "amount": 120, "note": "nadrobno" },
+      { "ingredientId": "ing_cesnek", "amount": 15 },
+      { "ingredientId": "ing_ryze_basmati", "amount": 320 },
+      { "ingredientId": "ing_olivovy_olej", "amount": 20 },
+      { "ingredientId": "ing_kari_koreni", "amount": 12 },
+      { "ingredientId": "ing_sul", "amount": 4 }
+    ],
+    "steps": [
+      "Dej vařit rýži basmati do osolené vody.",
+      "Na oleji orestuj cibuli s česnekem a kari kořením.",
+      "Přidej cizrnu, krájená rajčata a kokosové mléko, osol a nech 12 minut zhoustnout.",
+      "Na závěr vmíchej čerstvý špenát, až zavadne, a podávej s rýží."
+    ]
+  },
+  {
+    "id": "rec_cottage_omeleta",
+    "title": "Nadýchaná omeleta s cottage, špenátem a rajčaty",
+    "mealTypes": ["snidane", "vecere"],
+    "tags": ["rychlovka", "zdrave", "levne", "do-30-min"],
+    "prepTimeMinutes": 12,
+    "defaultServings": 2,
+    "imageKey": "cottage_omeleta",
+    "ingredients": [
+      { "ingredientId": "ing_vejce", "amount": 4 },
+      { "ingredientId": "ing_cottage", "amount": 150 },
+      { "ingredientId": "ing_spenat", "amount": 60 },
+      { "ingredientId": "ing_rajcata_cerstva", "amount": 100, "note": "na půlky" },
+      { "ingredientId": "ing_kvaskovy_chleb", "amount": 120 },
+      { "ingredientId": "ing_maslo", "amount": 15 },
+      { "ingredientId": "ing_sul", "amount": 2 },
+      { "ingredientId": "ing_pepr", "amount": 1 }
+    ],
+    "steps": [
+      "V misce prošlehej vejce se solí a pepřem.",
+      "Na másle nech krátce zavadnout špenát s rajčaty, pak vlij vejce a na mírném plameni nech omeletu ztuhnout.",
+      "Na jednu polovinu rozlož cottage, omeletu přelož a podávej s kváskovým chlebem."
     ]
   }
 ]

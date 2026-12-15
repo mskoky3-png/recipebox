@@ -7,11 +7,11 @@ import {
     Plus,
     RotateCcw,
     Trash2,
-    Utensils,
 } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { RecipeCover } from '../../components/RecipeCover';
 import { INGREDIENTS_MAP, RECIPES_MAP } from '../../data/catalog';
 import { useAppStore } from '../../store/useAppStore';
 import { colors, radii, spacing } from '../../theme/tokens';
@@ -25,16 +25,6 @@ const MEAL_LABELS: Record<MealType, string> = {
   vecere: 'Večeře',
   svacina: 'Svačina',
 };
-
-const COVER_TINTS = ['#F5E6DF', '#EDE8DF', '#E7ECE6', '#F2E9DB'];
-
-function getCoverTint(id: string): string {
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) {
-    hash = id.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return COVER_TINTS[Math.abs(hash) % COVER_TINTS.length];
-}
 
 export default function RecipeDetailScreen() {
   const router = useRouter();
@@ -68,23 +58,13 @@ export default function RecipeDetailScreen() {
     }
   }, [planEntry?.servings, recipe?.id]);
 
-  if (!recipe) {
-    return (
-      <View style={[styles.notFound, { paddingTop: insets.top + spacing.xl }]}>
-        <Text style={styles.notFoundTitle}>Recept se nepodařilo najít</Text>
-        <Pressable onPress={() => router.back()} style={styles.backFallbackBtn}>
-          <Text style={styles.backFallbackText}>Zpět na recepty</Text>
-        </Pressable>
-      </View>
-    );
-  }
-
-  const ratio = selectedServings / recipe.defaultServings;
-  const totalCost = calculateRecipeCost(recipe, INGREDIENTS_MAP, selectedServings);
-  const perServingCost = Math.round(totalCost / selectedServings);
-  const coverTint = getCoverTint(recipe.id);
+  const ratio = recipe ? selectedServings / recipe.defaultServings : 1;
 
   const ingredientRows = useMemo(() => {
+    if (!recipe) {
+      return { main: [], pantry: [] };
+    }
+
     const resolved = recipe.ingredients
       .map((item) => {
         const ingredient = INGREDIENTS_MAP[item.ingredientId];
@@ -104,6 +84,20 @@ export default function RecipeDetailScreen() {
       pantry: resolved.filter((row) => row.isPantryStaple),
     };
   }, [recipe, ratio]);
+
+  if (!recipe) {
+    return (
+      <View style={[styles.notFound, { paddingTop: insets.top + spacing.xl }]}>
+        <Text style={styles.notFoundTitle}>Recept se nepodařilo najít</Text>
+        <Pressable onPress={() => router.back()} style={styles.backFallbackBtn}>
+          <Text style={styles.backFallbackText}>Zpět na recepty</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  const totalCost = calculateRecipeCost(recipe, INGREDIENTS_MAP, selectedServings);
+  const perServingCost = Math.round(totalCost / selectedServings);
 
   const toggleIngredient = (ingredientId: string) => {
     setCheckedIngredients((prev) =>
@@ -146,11 +140,11 @@ export default function RecipeDetailScreen() {
         contentContainerStyle={{ paddingBottom: 120 + insets.bottom }}
         showsVerticalScrollIndicator={false}
       >
-        <View
-          style={[
-            styles.cover,
-            { backgroundColor: coverTint, paddingTop: insets.top },
-          ]}
+        <RecipeCover
+          recipeId={recipe.id}
+          imageKey={recipe.imageKey}
+          height={220}
+          iconSize={42}
         >
           <Pressable
             onPress={() => router.back()}
@@ -163,8 +157,6 @@ export default function RecipeDetailScreen() {
           >
             <ArrowLeft size={20} color={colors.textPrimary} strokeWidth={2.2} />
           </Pressable>
-
-          <Utensils size={42} color={colors.primary} strokeWidth={1.5} />
 
           <View style={styles.coverBadges}>
             <View style={styles.metaPill}>
@@ -180,7 +172,7 @@ export default function RecipeDetailScreen() {
               </Text>
             </View>
           </View>
-        </View>
+        </RecipeCover>
 
         <View style={styles.content}>
           <View style={styles.headerBlock}>
@@ -454,12 +446,6 @@ const styles = StyleSheet.create({
     color: colors.white,
     fontWeight: '700',
     fontSize: 14,
-  },
-  cover: {
-    height: 220,
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
   },
   backBtn: {
     position: 'absolute',
