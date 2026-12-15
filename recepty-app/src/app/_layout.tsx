@@ -18,3 +18,18 @@ export default function RootLayout() {
     </SafeAreaProvider>
   );
 }
+{
+    <SafeAreaProvider>
+      <StatusBar style="dark" />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      >
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="recipe/[id]" />
+      </Stack>
+    </SafeAreaProvider>
+  ;
+}
