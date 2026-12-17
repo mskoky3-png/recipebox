@@ -39,6 +39,7 @@ interface AppState {
   openPaywall: (reason: PaywallReason) => void;
   closePaywall: () => void;
   activatePro: (planId: SubscriptionPlanId) => void;
+  syncProStatus: (isPro: boolean, activePlan: SubscriptionPlanId | null) => void;
   toggleDevPro: () => void;
 }
 
@@ -183,6 +184,8 @@ export const useAppStore = create<AppState>()(
             plan: nextPlan,
           };
         }),
+
+      syncProStatus: (isPro, activePlan) => set({ isPro, activePlan }),
 
       toggleDevPro: () =>
         set((state) => ({
