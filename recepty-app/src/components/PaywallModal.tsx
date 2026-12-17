@@ -10,6 +10,7 @@ import { useState } from 'react';
 import {
     ActivityIndicator,
     Alert,
+    Linking,
     Modal,
     Platform,
     Pressable,
@@ -127,11 +128,17 @@ export function PaywallModal() {
     }
   };
 
-  const showLegalInfo = (title: string) => {
-    Alert.alert(
-      title,
-      'Ve finální verzi před vydáním v App Storu tento odkaz otevře veřejnou stránku s dokumentem.'
-    );
+  const openExternalUrl = async (url: string) => {
+    try {
+      const supported = await Linking.canOpenURL(url);
+      if (supported) {
+        await Linking.openURL(url);
+      } else {
+        Alert.alert('Nelze otevřít odkaz', url);
+      }
+    } catch {
+      Alert.alert('Chyba', 'Odkaz se nepodařilo otevřít.');
+    }
   };
 
   return (
@@ -286,14 +293,14 @@ export function PaywallModal() {
             </Pressable>
             <Text style={styles.footerDot}>·</Text>
             <Pressable
-              onPress={() => showLegalInfo('Podmínky použití')}
+              onPress={() => openExternalUrl(BRAND.urls.terms)}
               hitSlop={8}
             >
               <Text style={styles.footerLinkText}>Podmínky</Text>
             </Pressable>
             <Text style={styles.footerDot}>·</Text>
             <Pressable
-              onPress={() => showLegalInfo('Ochrana soukromí')}
+              onPress={() => openExternalUrl(BRAND.urls.privacy)}
               hitSlop={8}
             >
               <Text style={styles.footerLinkText}>Soukromí</Text>
