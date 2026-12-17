@@ -1,31 +1,10 @@
-export type AisleCategory =
+export type Aisle =
   | 'zelenina'
   | 'maso'
   | 'mlecne'
   | 'pecivo'
   | 'trvanlive'
-  | 'koreni'
-  | 'ostatni';
-
-export const AISLE_ORDER: AisleCategory[] = [
-  'zelenina',
-  'pecivo',
-  'maso',
-  'mlecne',
-  'trvanlive',
-  'koreni',
-  'ostatni',
-];
-
-export const AISLE_LABELS: Record<AisleCategory, string> = {
-  zelenina: 'Ovoce a zelenina',
-  pecivo: 'Pečivo',
-  maso: 'Maso a uzeniny',
-  mlecne: 'Mléčné a chlazené',
-  trvanlive: 'Trvanlivé potraviny',
-  koreni: 'Koření a dochucovadla',
-  ostatni: 'Ostatní',
-};
+  | 'koreni';
 
 export type Unit = 'g' | 'ml' | 'ks';
 
@@ -34,10 +13,12 @@ export type MealType = 'snidane' | 'obed' | 'vecere' | 'svacina';
 export interface Ingredient {
   id: string;
   name: string;
-  aisle: AisleCategory;
+  aisle: Aisle;
   unit: Unit;
   pricePerUnit: number;
   isPantryStaple: boolean;
+  /** Velikost běžného balení v obchodě (např. 250 u másla). Bez hodnoty = vážené / kusové zboží. */
+  packageSize?: number;
 }
 
 export interface RecipeIngredient {
@@ -63,21 +44,50 @@ export interface PlanEntry {
   servings: number;
 }
 
-export interface ManualShoppingItem {
+export interface ManualItem {
   id: string;
   label: string;
   checked: boolean;
 }
 
-export interface AggregatedShoppingItem {
+export interface ShoppingItem {
   ingredientId: string;
   name: string;
-  aisle: AisleCategory;
+  aisle: Aisle;
   unit: Unit;
+  /** Reálně spotřebované množství podle receptů */
   totalAmount: number;
   formattedAmount: string;
+  /** Množství k nákupu v obchodě (zaokrouhlené nahoru po celých baleních) */
+  packageSize?: number;
+  packagesCount?: number;
+  buyAmount: number;
+  formattedBuyAmount: string;
+  /** Cena spotřebovaného množství */
+  neededPrice: number;
+  /** Reálná cena na pokladně (po baleních) */
   estimatedPrice: number;
-  isPantryStaple: boolean;
-  checked: boolean;
   fromRecipes: string[];
+  checked: boolean;
+  isPantryStaple: boolean;
+  ownedAtHome: boolean;
+}
+
+export interface ShoppingSection {
+  aisle: Aisle;
+  title: string;
+  items: ShoppingItem[];
+}
+
+export interface ShoppingSummary {
+  sections: ShoppingSection[];
+  ownedItems: ShoppingItem[];
+  pantryStaples: ShoppingItem[];
+  /** Reálný odhad na pokladně (bez spíže a bez věcí označených „Mám doma“) */
+  totalEstimatedCost: number;
+  /** Čistá hodnota spotřebovaných surovin v naplánovaných porcích */
+  totalConsumptionCost: number;
+  /** Kolik Kč na pokladně ušetřily položky označené „Mám doma“ */
+  savedByOwnedCost: number;
+  uncheckedCount: number;
 }

@@ -1,20 +1,20 @@
 import { useRouter } from 'expo-router';
 import {
-    BookOpen,
-    CalendarDays,
-    ShoppingBag,
-    SlidersHorizontal,
+  BookOpen,
+  CalendarDays,
+  ShoppingBag,
+  SlidersHorizontal,
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import {
-    KeyboardAvoidingView,
-    Modal,
-    Platform,
-    Pressable,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { INGREDIENTS_MAP, RECIPES_MAP } from '../data/catalog';
@@ -29,7 +29,7 @@ interface BottomTabBarProps {
   };
 }
 
-const PRESET_CAPS = [600, 800, 1000, 1500];
+const PRESET_CAPS = [800, 1200, 1500, 2000];
 
 const TAB_CONFIG: Record<
   string,
@@ -45,6 +45,7 @@ export function BudgetTabBar({ state }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const plan = useAppStore((s) => s.plan);
   const checkedIngredientIds = useAppStore((s) => s.checkedIngredientIds);
+  const ownedIngredientIds = useAppStore((s) => s.ownedIngredientIds);
   const manualItems = useAppStore((s) => s.manualItems);
   const weeklyBudgetCap = useAppStore((s) => s.weeklyBudgetCap);
   const setWeeklyBudgetCap = useAppStore((s) => s.setWeeklyBudgetCap);
@@ -58,9 +59,10 @@ export function BudgetTabBar({ state }: BottomTabBarProps) {
         plan,
         RECIPES_MAP,
         INGREDIENTS_MAP,
-        checkedIngredientIds
+        checkedIngredientIds,
+        ownedIngredientIds
       ),
-    [plan, checkedIngredientIds]
+    [plan, checkedIngredientIds, ownedIngredientIds]
   );
 
   const manualUnchecked = manualItems.filter((item) => !item.checked).length;
@@ -106,7 +108,7 @@ export function BudgetTabBar({ state }: BottomTabBarProps) {
         >
           <View style={styles.budgetRow}>
             <View style={styles.budgetLeft}>
-              <Text style={styles.budgetLabel}>Týdenní rozpočet</Text>
+              <Text style={styles.budgetLabel}>Odhad na pokladně</Text>
               {isOver && (
                 <View style={styles.overBadge}>
                   <Text style={styles.overBadgeText}>
@@ -218,9 +220,9 @@ export function BudgetTabBar({ state }: BottomTabBarProps) {
             onPress={() => setModalVisible(false)}
           />
           <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>Týdenní limit rozpočtu</Text>
+            <Text style={styles.modalTitle}>Týdenní limit nákupu</Text>
             <Text style={styles.modalSubtitle}>
-              Hlídač ti dá vědět ve chvíli, kdy se přiblížíš nebo překročíš limit.
+              Počítá reálná celá balení na pokladně. Položky označené „Mám doma“ se z limitu automaticky odečtou.
             </Text>
 
             <View style={styles.presetRow}>
@@ -251,7 +253,7 @@ export function BudgetTabBar({ state }: BottomTabBarProps) {
                 value={inputValue}
                 onChangeText={setInputValue}
                 keyboardType="number-pad"
-                placeholder="Např. 1200"
+                placeholder="Např. 1500"
                 placeholderTextColor={colors.textSecondary}
                 style={styles.input}
               />
@@ -403,6 +405,7 @@ const styles = StyleSheet.create({
   modalSubtitle: {
     fontSize: 13,
     color: colors.textSecondary,
+    lineHeight: 19,
     marginBottom: spacing.lg,
   },
   presetRow: {

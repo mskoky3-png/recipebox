@@ -3,10 +3,14 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  Home,
+  Lock,
   Plus,
   RotateCcw,
   ShoppingBag,
+  Sparkles,
   Trash2,
+  Undo2,
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import {
@@ -18,24 +22,36 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { AppHeader } from '../../components/AppHeader';
 import { INGREDIENTS_MAP, RECIPES_MAP } from '../../data/catalog';
 import { useAppStore } from '../../store/useAppStore';
+import { BRAND } from '../../theme/brand';
 import { colors, radii, spacing } from '../../theme/tokens';
 import { buildShoppingSummary } from '../../utils/shoppingEngine';
+
+function formatItemsCount(count: number): string {
+  if (count === 1) return '1 položka';
+  if (count >= 2 && count <= 4) return `${count} položky`;
+  return `${count} položek`;
+}
 
 export default function ShoppingScreen() {
   const router = useRouter();
   const plan = useAppStore((s) => s.plan);
+  const isPro = useAppStore((s) => s.isPro);
   const checkedIngredientIds = useAppStore((s) => s.checkedIngredientIds);
+  const ownedIngredientIds = useAppStore((s) => s.ownedIngredientIds);
   const manualItems = useAppStore((s) => s.manualItems);
   const toggleIngredientChecked = useAppStore((s) => s.toggleIngredientChecked);
+  const toggleIngredientOwned = useAppStore((s) => s.toggleIngredientOwned);
   const addManualItem = useAppStore((s) => s.addManualItem);
   const toggleManualItem = useAppStore((s) => s.toggleManualItem);
   const removeManualItem = useAppStore((s) => s.removeManualItem);
   const clearCheckedItems = useAppStore((s) => s.clearCheckedItems);
+  const openPaywall = useAppStore((s) => s.openPaywall);
 
   const [manualInput, setManualInput] = useState('');
+  const [ownedExpanded, setOwnedExpanded] = useState(false);
   const [pantryExpanded, setPantryExpanded] = useState(false);
 
   const summary = useMemo(
@@ -44,9 +60,10 @@ export default function ShoppingScreen() {
         plan,
         RECIPES_MAP,
         INGREDIENTS_MAP,
-        checkedIngredientIds
+        checkedIngredientIds,
+        ownedIngredientIds
       ),
-    [plan, checkedIngredientIds]
+    [plan, checkedIngredientIds, ownedIngredientIds]
   );
 
   const totalRegularCount = useMemo(
@@ -79,29 +96,138 @@ export default function ShoppingScreen() {
     );
   };
 
-  const isEmpty =
-    summary.sections.length === 0 &&
-    manualItems.length === 0 &&
-    summary.pantryStaples.length === 0;
+  const hasPlanItems =
+    summary.sections.length > 0 ||
+    summary.ownedItems.length > 0 ||
+    summary.pantryStaples.length > 0;
 
-  return (
-    <SafeAreaView style={styles.screen} edges={['top']}>
-      <ScrollView
-        contentContainerStyle={styles.content}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-        <View style={styles.headerRow}>
-          <View style={styles.titleBlock}>
-            <Text style={styles.title}>Nákupní seznam</Text>
-            {totalCount > 0 && (
-              <Text style={styles.progressText}>
-                {totalCheckedCount} z {totalCount} v košíku
+  const isEmpty = !hasPlanItems && manualItems.length === 0;
+
+  if (!isPro) {
+    return (
+      <View style={styles.screen}>
+        <AppHeader
+          title="Nákupní seznam"
+          subtitle={
+            totalRegularCount > 0
+              ? `${formatItemsCount(totalRegularCount)} připraveno k odemčení`
+              : `${BRAND.name} PRO funkce`
+          }
+        />
+
+        <ScrollView
+          contentContainerStyle={styles.content}
+          showsVerticalScrollIndicator={false}
+        >
+          {totalRegularCount > 0 && (
+            <View style={styles.costCard}>
+              <View style={styles.costCol}>
+                <Text style={styles.costLabel}>Připraveno</Text>
+                <Text style={styles.costPrimary}>
+                  {formatItemsCount(totalRegularCount)}
+                </Text>
+              </View>
+
+              <View style={styles.costDivider} />
+
+              <View style={styles.costCol}>
+                <Text style={styles.costLabel}>Uliček</Text>
+                <Text style={styles.costPrimary}>
+                  {summary.sections.length}
+                </Text>
+              </View>
+
+              <View style={styles.costDivider} />
+
+              <View style={styles.costCol}>
+                <Text style={styles.costLabel}>Na pokladně</Text>
+                <Text style={[styles.costPrimary, { color: colors.primary }]}>
+                  ~{summary.totalEstimatedCost} Kč
+                </Text>
+              </View>
+            </View>
+          )}
+
+          <View style={styles.lockCard}>
+            <View style={styles.lockIconWrap}>
+              <Lock size={26} color={colors.primary} strokeWidth={2} />
+            </View>
+
+            <Text style={styles.lockTitle}>
+              {totalRegularCount > 0
+                ? 'Tvůj seznam je spočítaný'
+                : 'Chytrý nákupní seznam'}
+            </Text>
+
+            <Text style={styles.lockSubtitle}>
+              {totalRegularCount > 0
+                ? `Sečetli jsme suroviny do celých balení a seřadili je do ${summary.sections.length} uliček. Odemkni PRO a vyraz na nákup.`
+                : 'Jakmile si naklikáš recepty na týden, suroviny se tu samy sečtou podle uliček i reálných balení na pokladně.'}
+            </Text>
+
+            {summary.sections.length > 0 && (
+              <View style={styles.previewList}>
+                {summary.sections.slice(0, 3).map((section) => (
+                  <View key={section.aisle} style={styles.previewRow}>
+                    <Text style={styles.previewAisle}>{section.title}</Text>
+                    <View style={styles.previewBadge}>
+                      <Lock size={11} color={colors.textSecondary} />
+                      <Text style={styles.previewCount}>
+                        {formatItemsCount(section.items.length)}
+                      </Text>
+                    </View>
+                  </View>
+                ))}
+              </View>
+            )}
+
+            <Pressable
+              onPress={() => openPaywall('shopping')}
+              style={({ pressed }) => [
+                styles.unlockBtn,
+                pressed && styles.pressed,
+              ]}
+            >
+              <Sparkles size={17} color={colors.white} strokeWidth={2.3} />
+              <Text style={styles.unlockBtnText}>
+                Vyzkoušet 7 dní zdarma
               </Text>
+            </Pressable>
+
+            <Text style={styles.lockPriceNote}>
+              Poté 399 Kč / rok (~33 Kč měsíčně) · zrušíš kdykoliv
+            </Text>
+
+            {totalRegularCount === 0 && (
+              <Pressable
+                onPress={() => router.navigate('/' as any)}
+                style={({ pressed }) => [
+                  styles.secondaryLinkBtn,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <Text style={styles.secondaryLinkText}>
+                  Nejdřív vybrat první recept zdarma
+                </Text>
+              </Pressable>
             )}
           </View>
+        </ScrollView>
+      </View>
+    );
+  }
 
-          {hasAnyChecked && (
+  return (
+    <View style={styles.screen}>
+      <AppHeader
+        title="Nákupní seznam"
+        subtitle={
+          totalCount > 0
+            ? `${totalCheckedCount} z ${totalCount} v košíku`
+            : undefined
+        }
+        rightSlot={
+          hasAnyChecked ? (
             <Pressable
               onPress={confirmResetChecked}
               hitSlop={8}
@@ -110,12 +236,18 @@ export default function ShoppingScreen() {
                 pressed && styles.pressed,
               ]}
             >
-              <RotateCcw size={14} color={colors.textSecondary} />
+              <RotateCcw size={13} color={colors.white} />
               <Text style={styles.resetBtnText}>Vyčistit</Text>
             </Pressable>
-          )}
-        </View>
+          ) : undefined
+        }
+      />
 
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.addRow}>
           <TextInput
             value={manualInput}
@@ -146,7 +278,7 @@ export default function ShoppingScreen() {
             </View>
             <Text style={styles.emptyTitle}>Seznam je prázdný</Text>
             <Text style={styles.emptySubtitle}>
-              Přidej si recepty do plánu a suroviny se tu samy sečtou podle uliček, nebo si nahoře připiš cokoliv ručně.
+              Přidej si recepty do plánu a suroviny se tu samy sečtou podle uliček i reálných balení, nebo si nahoře připiš cokoliv ručně.
             </Text>
             <Pressable
               onPress={() => router.navigate('/' as any)}
@@ -160,6 +292,44 @@ export default function ShoppingScreen() {
           </View>
         ) : (
           <>
+            {hasPlanItems && (
+              <View style={styles.costCard}>
+                <View style={styles.costCol}>
+                  <Text style={styles.costLabel}>Odhad na pokladně</Text>
+                  <Text style={styles.costPrimary}>
+                    ~{summary.totalEstimatedCost} Kč
+                  </Text>
+                </View>
+
+                <View style={styles.costDivider} />
+
+                <View style={styles.costCol}>
+                  <Text style={styles.costLabel}>Spotřeba v jídlech</Text>
+                  <Text style={styles.costSecondary}>
+                    ~{summary.totalConsumptionCost} Kč
+                  </Text>
+                </View>
+
+                {summary.savedByOwnedCost > 0 && (
+                  <>
+                    <View style={styles.costDivider} />
+                    <View style={styles.costCol}>
+                      <Text style={styles.costLabel}>Mám doma</Text>
+                      <Text style={styles.costSaved}>
+                        −{summary.savedByOwnedCost} Kč
+                      </Text>
+                    </View>
+                  </>
+                )}
+              </View>
+            )}
+
+            {summary.sections.length > 0 && (
+              <Text style={styles.hintLine}>
+                Ťuknutím na domeček vpravo vyřadíš z rozpočtu věci, které už máš doma.
+              </Text>
+            )}
+
             {manualItems.length > 0 && (
               <View style={styles.section}>
                 <View style={styles.sectionHeaderRow}>
@@ -212,7 +382,7 @@ export default function ShoppingScreen() {
                           onPress={() => removeManualItem(item.id)}
                           hitSlop={8}
                           style={({ pressed }) => [
-                            styles.manualDeleteBtn,
+                            styles.actionIconBtn,
                             pressed && styles.pressed,
                           ]}
                         >
@@ -244,61 +414,88 @@ export default function ShoppingScreen() {
                   <View style={styles.listCard}>
                     {section.items.map((item, idx) => {
                       const isLast = idx === section.items.length - 1;
+                      const showNeededSub =
+                        item.packagesCount !== undefined &&
+                        item.buyAmount > item.totalAmount;
+
                       return (
-                        <Pressable
+                        <View
                           key={item.ingredientId}
-                          onPress={() =>
-                            toggleIngredientChecked(item.ingredientId)
-                          }
                           style={[
-                            styles.row,
+                            styles.rowWrap,
                             !isLast && styles.rowBorder,
                             item.checked && styles.rowDone,
                           ]}
                         >
-                          <View
-                            style={[
-                              styles.checkbox,
-                              item.checked && styles.checkboxDone,
+                          <Pressable
+                            onPress={() =>
+                              toggleIngredientChecked(item.ingredientId)
+                            }
+                            style={styles.rowMain}
+                          >
+                            <View
+                              style={[
+                                styles.checkbox,
+                                item.checked && styles.checkboxDone,
+                              ]}
+                            >
+                              {item.checked && (
+                                <Check
+                                  size={13}
+                                  color={colors.white}
+                                  strokeWidth={3}
+                                />
+                              )}
+                            </View>
+
+                            <View style={styles.itemInfo}>
+                              <Text
+                                style={[
+                                  styles.itemName,
+                                  item.checked && styles.itemChecked,
+                                ]}
+                              >
+                                {item.name}
+                              </Text>
+                              <Text
+                                style={styles.fromRecipes}
+                                numberOfLines={1}
+                              >
+                                {showNeededSub
+                                  ? `potřebuješ ${item.formattedAmount} · ${item.fromRecipes.join(', ')}`
+                                  : item.fromRecipes.join(' · ')}
+                              </Text>
+                            </View>
+
+                            <View style={styles.amountCol}>
+                              <Text
+                                style={[
+                                  styles.itemAmount,
+                                  item.checked && styles.itemChecked,
+                                ]}
+                              >
+                                {item.formattedBuyAmount}
+                              </Text>
+                              <Text style={styles.itemPrice}>
+                                ~{item.estimatedPrice} Kč
+                              </Text>
+                            </View>
+                          </Pressable>
+
+                          <Pressable
+                            onPress={() =>
+                              toggleIngredientOwned(item.ingredientId)
+                            }
+                            hitSlop={6}
+                            accessibilityLabel="Mám doma"
+                            style={({ pressed }) => [
+                              styles.homeBtn,
+                              pressed && styles.pressed,
                             ]}
                           >
-                            {item.checked && (
-                              <Check
-                                size={13}
-                                color={colors.white}
-                                strokeWidth={3}
-                              />
-                            )}
-                          </View>
-
-                          <View style={styles.itemInfo}>
-                            <Text
-                              style={[
-                                styles.itemName,
-                                item.checked && styles.itemChecked,
-                              ]}
-                            >
-                              {item.name}
-                            </Text>
-                            <Text style={styles.fromRecipes} numberOfLines={1}>
-                              {item.fromRecipes.join(' · ')}
-                            </Text>
-                          </View>
-
-                          <View style={styles.amountCol}>
-                            <Text
-                              style={[
-                                styles.itemAmount,
-                                item.checked && styles.itemChecked,
-                              ]}
-                            >
-                              {item.formattedAmount}
-                            </Text>
-                            <Text style={styles.itemPrice}>
-                              ~{item.estimatedPrice} Kč
-                            </Text>
-                          </View>
-                        </Pressable>
+                            <Home size={15} color={colors.textSecondary} />
+                          </Pressable>
+                        </View>
                       );
                     })}
                   </View>
@@ -306,18 +503,83 @@ export default function ShoppingScreen() {
               );
             })}
 
+            {summary.ownedItems.length > 0 && (
+              <View style={styles.ownedCard}>
+                <Pressable
+                  onPress={() => setOwnedExpanded((prev) => !prev)}
+                  style={styles.collapsibleHeader}
+                >
+                  <View style={styles.collapsibleHeaderLeft}>
+                    <View style={styles.ownedTitleRow}>
+                      <Home size={14} color={colors.success} />
+                      <Text style={styles.ownedTitle}>
+                        Mám doma ({summary.ownedItems.length})
+                      </Text>
+                    </View>
+                    <Text style={styles.collapsibleSubtitle}>
+                      Odečteno z pokladny: −{summary.savedByOwnedCost} Kč
+                    </Text>
+                  </View>
+                  {ownedExpanded ? (
+                    <ChevronUp size={18} color={colors.textSecondary} />
+                  ) : (
+                    <ChevronDown size={18} color={colors.textSecondary} />
+                  )}
+                </Pressable>
+
+                {ownedExpanded && (
+                  <View style={styles.collapsibleBody}>
+                    {summary.ownedItems.map((item, idx) => {
+                      const isLast = idx === summary.ownedItems.length - 1;
+                      return (
+                        <View
+                          key={item.ingredientId}
+                          style={[
+                            styles.ownedRow,
+                            !isLast && styles.rowBorder,
+                          ]}
+                        >
+                          <View style={styles.itemInfo}>
+                            <Text style={styles.ownedItemName}>{item.name}</Text>
+                            <Text style={styles.fromRecipes}>
+                              potřebuješ {item.formattedAmount} (ušetřeno ~
+                              {item.estimatedPrice} Kč)
+                            </Text>
+                          </View>
+
+                          <Pressable
+                            onPress={() =>
+                              toggleIngredientOwned(item.ingredientId)
+                            }
+                            hitSlop={8}
+                            style={({ pressed }) => [
+                              styles.restoreBtn,
+                              pressed && styles.pressed,
+                            ]}
+                          >
+                            <Undo2 size={13} color={colors.primary} />
+                            <Text style={styles.restoreBtnText}>Koupit</Text>
+                          </Pressable>
+                        </View>
+                      );
+                    })}
+                  </View>
+                )}
+              </View>
+            )}
+
             {summary.pantryStaples.length > 0 && (
               <View style={styles.pantryCard}>
                 <Pressable
                   onPress={() => setPantryExpanded((prev) => !prev)}
-                  style={styles.pantryHeader}
+                  style={styles.collapsibleHeader}
                 >
-                  <View style={styles.pantryHeaderLeft}>
+                  <View style={styles.collapsibleHeaderLeft}>
                     <Text style={styles.pantryTitle}>
                       Základ spíže ({summary.pantryStaples.length})
                     </Text>
-                    <Text style={styles.pantrySubtitle}>
-                      Pravděpodobně máš doma — ťukni pro kontrolu
+                    <Text style={styles.collapsibleSubtitle}>
+                      Sůl, pepř, koření, olej — ťukni pro kontrolu
                     </Text>
                   </View>
                   {pantryExpanded ? (
@@ -328,7 +590,7 @@ export default function ShoppingScreen() {
                 </Pressable>
 
                 {pantryExpanded && (
-                  <View style={styles.pantryBody}>
+                  <View style={styles.collapsibleBody}>
                     {summary.pantryStaples.map((item, idx) => {
                       const isLast = idx === summary.pantryStaples.length - 1;
                       return (
@@ -377,7 +639,7 @@ export default function ShoppingScreen() {
           </>
         )}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -388,28 +650,103 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: spacing.lg,
-    gap: spacing.lg,
+    gap: spacing.md,
     paddingBottom: spacing.xl * 2,
   },
   pressed: {
     opacity: 0.72,
   },
-  headerRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+  lockCard: {
+    backgroundColor: colors.surface,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.xl,
     alignItems: 'center',
+    gap: spacing.md,
   },
-  titleBlock: {
-    gap: 2,
+  lockIconWrap: {
+    width: 58,
+    height: 58,
+    borderRadius: radii.pill,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  title: {
-    fontSize: 28,
+  lockTitle: {
+    fontSize: 20,
     fontWeight: '800',
     color: colors.textPrimary,
+    textAlign: 'center',
   },
-  progressText: {
+  lockSubtitle: {
+    fontSize: 14,
+    lineHeight: 21,
+    color: colors.textSecondary,
+    textAlign: 'center',
+  },
+  previewList: {
+    width: '100%',
+    backgroundColor: colors.background,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+  },
+  previewRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: spacing.sm + 2,
+  },
+  previewAisle: {
     fontSize: 13,
     fontWeight: '600',
+    color: colors.textPrimary,
+  },
+  previewBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: colors.surfaceMuted,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 3,
+    borderRadius: radii.pill,
+  },
+  previewCount: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.textSecondary,
+  },
+  unlockBtn: {
+    width: '100%',
+    height: 50,
+    borderRadius: radii.md,
+    backgroundColor: colors.primary,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    marginTop: spacing.xs,
+  },
+  unlockBtnText: {
+    fontSize: 15,
+    fontWeight: '800',
+    color: colors.white,
+  },
+  lockPriceNote: {
+    fontSize: 12,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    marginTop: -spacing.xs,
+  },
+  secondaryLinkBtn: {
+    paddingVertical: spacing.xs,
+  },
+  secondaryLinkText: {
+    fontSize: 13,
+    fontWeight: '700',
     color: colors.primary,
   },
   resetBtn: {
@@ -419,12 +756,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs + 3,
     borderRadius: radii.pill,
-    backgroundColor: colors.surfaceMuted,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
   },
   resetBtnText: {
     fontSize: 13,
-    fontWeight: '600',
-    color: colors.textSecondary,
+    fontWeight: '700',
+    color: colors.white,
   },
   addRow: {
     flexDirection: 'row',
@@ -451,6 +788,51 @@ const styles = StyleSheet.create({
   },
   addSubmitDisabled: {
     opacity: 0.4,
+  },
+  costCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.sm,
+  },
+  costCol: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 2,
+  },
+  costLabel: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: colors.textSecondary,
+  },
+  costPrimary: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: colors.textPrimary,
+  },
+  costSecondary: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: colors.textSecondary,
+  },
+  costSaved: {
+    fontSize: 15,
+    fontWeight: '800',
+    color: colors.success,
+  },
+  costDivider: {
+    width: 1,
+    height: 28,
+    backgroundColor: colors.border,
+  },
+  hintLine: {
+    fontSize: 12,
+    color: colors.textSecondary,
+    paddingHorizontal: 2,
   },
   emptyCard: {
     backgroundColor: colors.surface,
@@ -496,6 +878,7 @@ const styles = StyleSheet.create({
   },
   section: {
     gap: spacing.sm,
+    marginTop: spacing.xs,
   },
   sectionHeaderRow: {
     flexDirection: 'row',
@@ -522,10 +905,17 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     overflow: 'hidden',
   },
-  row: {
+  rowWrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: spacing.md + 2,
+    paddingRight: spacing.sm,
+  },
+  rowMain: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: spacing.md + 2,
+    paddingRight: spacing.sm,
     paddingVertical: spacing.md,
     gap: spacing.md,
   },
@@ -579,6 +969,14 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: colors.textSecondary,
   },
+  homeBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: radii.sm,
+    backgroundColor: colors.surfaceMuted,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   manualRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -593,37 +991,82 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     paddingVertical: spacing.md,
   },
-  manualDeleteBtn: {
+  actionIconBtn: {
     padding: spacing.sm,
+  },
+  ownedCard: {
+    backgroundColor: '#EDF7F0',
+    borderRadius: radii.lg,
+    borderWidth: 1,
+    borderColor: '#CBE7D3',
+    overflow: 'hidden',
+    marginTop: spacing.xs,
+  },
+  ownedTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  ownedTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: colors.success,
+  },
+  ownedRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.md,
+    paddingHorizontal: spacing.md + 2,
+    paddingVertical: spacing.sm + 4,
+  },
+  ownedItemName: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.textPrimary,
+  },
+  restoreBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: spacing.sm + 4,
+    paddingVertical: 6,
+    borderRadius: radii.sm,
+    backgroundColor: colors.primarySoft,
+  },
+  restoreBtnText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.primary,
   },
   pantryCard: {
     backgroundColor: colors.surfaceMuted,
     borderRadius: radii.lg,
     overflow: 'hidden',
   },
-  pantryHeader: {
+  collapsibleHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: spacing.md + 2,
   },
-  pantryHeaderLeft: {
+  collapsibleHeaderLeft: {
     flex: 1,
     gap: 2,
+  },
+  collapsibleSubtitle: {
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
+  collapsibleBody: {
+    backgroundColor: colors.surface,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
   },
   pantryTitle: {
     fontSize: 14,
     fontWeight: '700',
     color: colors.textPrimary,
-  },
-  pantrySubtitle: {
-    fontSize: 12,
-    color: colors.textSecondary,
-  },
-  pantryBody: {
-    backgroundColor: colors.surface,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
   },
   pantryRow: {
     flexDirection: 'row',

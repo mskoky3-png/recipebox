@@ -1,14 +1,26 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { ManualShoppingItem, PlanEntry } from '../types/models';
+import {
+  FREE_PLAN_RECIPE_LIMIT,
+  PaywallReason,
+  SubscriptionPlanId,
+} from '../services/subscriptionService';
+import { ManualItem, PlanEntry } from '../types/models';
 
 interface AppState {
   plan: PlanEntry[];
   checkedIngredientIds: string[];
-  manualItems: ManualShoppingItem[];
+  ownedIngredientIds: string[];
+  manualItems: ManualItem[];
   weeklyBudgetCap: number | null;
+
   isPro: boolean;
+  activePlan: SubscriptionPlanId | null;
+
+  /** Dočasný UI stav (neukládá se do AsyncStorage) */
+  paywallReason: PaywallReason | null;
+  pendingRecipe: PlanEntry | null;
 
   addRecipeToPlan: (recipeId: string, servings: number) => void;
   updateRecipeServings: (recipeId: string, servings: number) => void;
@@ -16,13 +28,18 @@ interface AppState {
   clearPlan: () => void;
 
   toggleIngredientChecked: (ingredientId: string) => void;
+  toggleIngredientOwned: (ingredientId: string) => void;
   addManualItem: (label: string) => void;
   toggleManualItem: (id: string) => void;
   removeManualItem: (id: string) => void;
   clearCheckedItems: () => void;
 
   setWeeklyBudgetCap: (cap: number | null) => void;
-  setIsPro: (isPro: boolean) => void;
+
+  openPaywall: (reason: PaywallReason) => void;
+  closePaywall: () => void;
+  activatePro: (planId: SubscriptionPlanId) => void;
+  toggleDevPro: () => void;
 }
 
 export const useAppStore = create<AppState>()(
@@ -30,9 +47,14 @@ export const useAppStore = create<AppState>()(
     (set) => ({
       plan: [],
       checkedIngredientIds: [],
+      ownedIngredientIds: [],
       manualItems: [],
-      weeklyBudgetCap: 800,
+      weeklyBudgetCap: 1500,
+
       isPro: false,
+      activePlan: null,
+      paywallReason: null,
+      pendingRecipe: null,
 
       addRecipeToPlan: (recipeId, servings) =>
         set((state) => {
@@ -46,9 +68,15 @@ export const useAppStore = create<AppState>()(
               ),
             };
           }
-          return {
-            plan: [...state.plan, { recipeId, servings }],
-          };
+
+          if (!state.isPro && state.plan.length >= FREE_PLAN_RECIPE_LIMIT) {
+            return {
+              paywallReason: 'plan_limit',
+              pendingRecipe: { recipeId, servings },
+            };
+          }
+
+          return { plan: [...state.plan, { recipeId, servings }] };
         }),
 
       updateRecipeServings: (recipeId, servings) =>
@@ -86,21 +114,30 @@ export const useAppStore = create<AppState>()(
           };
         }),
 
-      addManualItem: (label) =>
+      toggleIngredientOwned: (ingredientId) =>
         set((state) => {
-          const trimmed = label.trim();
-          if (!trimmed) return state;
+          const exists = state.ownedIngredientIds.includes(ingredientId);
           return {
-            manualItems: [
-              ...state.manualItems,
-              {
-                id: `man_${Date.now()}`,
-                label: trimmed,
-                checked: false,
-              },
-            ],
+            ownedIngredientIds: exists
+              ? state.ownedIngredientIds.filter((id) => id !== ingredientId)
+              : [...state.ownedIngredientIds, ingredientId],
+            checkedIngredientIds: exists
+              ? state.checkedIngredientIds
+              : state.checkedIngredientIds.filter((id) => id !== ingredientId),
           };
         }),
+
+      addManualItem: (label) =>
+        set((state) => ({
+          manualItems: [
+            ...state.manualItems,
+            {
+              id: `man_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              label,
+              checked: false,
+            },
+          ],
+        })),
 
       toggleManualItem: (id) =>
         set((state) => ({
@@ -120,16 +157,51 @@ export const useAppStore = create<AppState>()(
           manualItems: state.manualItems.filter((item) => !item.checked),
         })),
 
-      setWeeklyBudgetCap: (cap) =>
-        set({
-          weeklyBudgetCap: cap !== null && cap > 0 ? Math.round(cap) : null,
+      setWeeklyBudgetCap: (cap) => set({ weeklyBudgetCap: cap }),
+
+      openPaywall: (reason) => set({ paywallReason: reason }),
+
+      closePaywall: () => set({ paywallReason: null, pendingRecipe: null }),
+
+      activatePro: (planId) =>
+        set((state) => {
+          let nextPlan = state.plan;
+          if (
+            state.pendingRecipe &&
+            !state.plan.some(
+              (item) => item.recipeId === state.pendingRecipe!.recipeId
+            )
+          ) {
+            nextPlan = [...state.plan, state.pendingRecipe];
+          }
+
+          return {
+            isPro: true,
+            activePlan: planId,
+            paywallReason: null,
+            pendingRecipe: null,
+            plan: nextPlan,
+          };
         }),
 
-      setIsPro: (isPro) => set({ isPro }),
+      toggleDevPro: () =>
+        set((state) => ({
+          isPro: !state.isPro,
+          activePlan: !state.isPro ? 'yearly' : null,
+        })),
     }),
     {
-      name: 'recepty-app-storage-v1',
+      name: 'recepty-app-storage',
       storage: createJSONStorage(() => AsyncStorage),
+      partialize: (state) => ({
+        plan: state.plan,
+        checkedIngredientIds: state.checkedIngredientIds,
+        ownedIngredientIds: state.ownedIngredientIds,
+        manualItems: state.manualItems,
+        weeklyBudgetCap: state.weeklyBudgetCap,
+        isPro: state.isPro,
+        activePlan: state.activePlan,
+      }),
     }
   )
 );

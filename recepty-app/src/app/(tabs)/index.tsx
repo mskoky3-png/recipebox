@@ -1,16 +1,16 @@
 import { useRouter } from 'expo-router';
-import { Search, X } from 'lucide-react-native';
+import { Search, Sparkles, X } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import {
-    FlatList,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  FlatList,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { AppHeader } from '../../components/AppHeader';
 import { RecipeCard } from '../../components/RecipeCard';
 import { INGREDIENTS_MAP, RECIPES } from '../../data/catalog';
 import { useAppStore } from '../../store/useAppStore';
@@ -32,8 +32,11 @@ const FILTERS: { key: FilterKey; label: string }[] = [
 export default function RecipesScreen() {
   const router = useRouter();
   const plan = useAppStore((s) => s.plan);
+  const isPro = useAppStore((s) => s.isPro);
   const addRecipeToPlan = useAppStore((s) => s.addRecipeToPlan);
   const updateRecipeServings = useAppStore((s) => s.updateRecipeServings);
+  const openPaywall = useAppStore((s) => s.openPaywall);
+  const toggleDevPro = useAppStore((s) => s.toggleDevPro);
 
   const [query, setQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
@@ -89,15 +92,49 @@ export default function RecipesScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top']}>
-      <View style={styles.topSection}>
-        <View style={styles.headerRow}>
-          <Text style={styles.title}>Recepty</Text>
-          <Text style={styles.countText}>
-            {filteredRecipes.length} z {RECIPES.length}
-          </Text>
-        </View>
+    <View style={styles.screen}>
+      <AppHeader
+        showBrandAsTitle
+        rightSlot={
+          <View style={styles.headerRight}>
+            {__DEV__ && (
+              <Pressable
+                onPress={toggleDevPro}
+                hitSlop={6}
+                style={({ pressed }) => [
+                  styles.devPill,
+                  isPro && styles.devPillPro,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <Text style={styles.devPillText}>
+                  {isPro ? 'DEV: PRO' : 'DEV: FREE'}
+                </Text>
+              </Pressable>
+            )}
 
+            {!isPro && (
+              <Pressable
+                onPress={() => openPaywall('manual')}
+                hitSlop={6}
+                style={({ pressed }) => [
+                  styles.proBtn,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <Sparkles size={12} color={colors.primary} strokeWidth={2.5} />
+                <Text style={styles.proBtnText}>PRO</Text>
+              </Pressable>
+            )}
+
+            <View style={styles.countPill}>
+              <Text style={styles.countText}>
+                {filteredRecipes.length}/{RECIPES.length}
+              </Text>
+            </View>
+          </View>
+        }
+      >
         <View style={styles.searchBox}>
           <Search size={18} color={colors.textSecondary} />
           <TextInput
@@ -115,7 +152,9 @@ export default function RecipesScreen() {
             </Pressable>
           )}
         </View>
+      </AppHeader>
 
+      <View style={styles.filtersBar}>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -169,7 +208,7 @@ export default function RecipesScreen() {
           </View>
         }
       />
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -178,47 +217,73 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
-  topSection: {
-    paddingTop: spacing.sm,
-    paddingBottom: spacing.sm,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-    backgroundColor: colors.background,
+  pressed: {
+    opacity: 0.75,
   },
-  headerRow: {
+  headerRight: {
     flexDirection: 'row',
-    alignItems: 'baseline',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.lg,
-    marginBottom: spacing.md,
+    alignItems: 'center',
+    gap: spacing.xs + 2,
   },
-  title: {
-    fontSize: 28,
+  devPill: {
+    backgroundColor: 'rgba(28, 25, 23, 0.35)',
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+    borderRadius: radii.pill,
+  },
+  devPillPro: {
+    backgroundColor: colors.success,
+  },
+  devPillText: {
+    fontSize: 10,
     fontWeight: '800',
-    color: colors.textPrimary,
+    color: colors.white,
+    letterSpacing: 0.3,
+  },
+  proBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: colors.white,
+    paddingHorizontal: spacing.sm + 2,
+    paddingVertical: 5,
+    borderRadius: radii.pill,
+  },
+  proBtnText: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: colors.primary,
+  },
+  countPill: {
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    paddingHorizontal: spacing.sm + 2,
+    paddingVertical: 5,
+    borderRadius: radii.pill,
   },
   countText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: colors.textSecondary,
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.white,
   },
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    marginHorizontal: spacing.lg,
     paddingHorizontal: spacing.md,
     height: 44,
     borderRadius: radii.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    marginBottom: spacing.md,
+    backgroundColor: colors.white,
   },
   searchInput: {
     flex: 1,
     fontSize: 15,
     color: colors.textPrimary,
+  },
+  filtersBar: {
+    paddingVertical: spacing.sm + 2,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+    backgroundColor: colors.background,
   },
   filterRow: {
     paddingHorizontal: spacing.lg,

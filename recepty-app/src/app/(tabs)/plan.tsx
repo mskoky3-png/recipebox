@@ -6,6 +6,7 @@ import {
   Minus,
   Plus,
   ShoppingBag,
+  Sparkles,
   Trash2,
 } from 'lucide-react-native';
 import { useMemo } from 'react';
@@ -17,8 +18,9 @@ import {
   Text,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { AppHeader } from '../../components/AppHeader';
 import { INGREDIENTS_MAP, RECIPES_MAP } from '../../data/catalog';
+import { FREE_PLAN_RECIPE_LIMIT } from '../../services/subscriptionService';
 import { useAppStore } from '../../store/useAppStore';
 import { colors, radii, spacing } from '../../theme/tokens';
 import { calculateRecipeCost } from '../../utils/shoppingEngine';
@@ -33,9 +35,11 @@ function formatRecipesCount(count: number): string {
 export default function PlanScreen() {
   const router = useRouter();
   const plan = useAppStore((s) => s.plan);
+  const isPro = useAppStore((s) => s.isPro);
   const updateRecipeServings = useAppStore((s) => s.updateRecipeServings);
   const removeRecipeFromPlan = useAppStore((s) => s.removeRecipeFromPlan);
   const clearPlan = useAppStore((s) => s.clearPlan);
+  const openPaywall = useAppStore((s) => s.openPaywall);
 
   const planDetails = useMemo(() => {
     const items = plan
@@ -67,25 +71,33 @@ export default function PlanScreen() {
     );
   };
 
+  const atFreeLimit =
+    !isPro && planDetails.items.length >= FREE_PLAN_RECIPE_LIMIT;
+
   return (
-    <SafeAreaView style={styles.screen} edges={['top']}>
+    <View style={styles.screen}>
+      <AppHeader
+        title="Týdenní plán"
+        rightSlot={
+          planDetails.items.length > 0 ? (
+            <Pressable
+              onPress={confirmClearPlan}
+              hitSlop={8}
+              style={({ pressed }) => [
+                styles.headerActionBtn,
+                pressed && styles.pressed,
+              ]}
+            >
+              <Text style={styles.headerActionText}>Vyčistit</Text>
+            </Pressable>
+          ) : undefined
+        }
+      />
+
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.headerRow}>
-          <Text style={styles.title}>Týdenní plán</Text>
-          {planDetails.items.length > 0 && (
-            <Pressable
-              onPress={confirmClearPlan}
-              hitSlop={8}
-              style={({ pressed }) => [pressed && styles.pressed]}
-            >
-              <Text style={styles.clearText}>Vyčistit</Text>
-            </Pressable>
-          )}
-        </View>
-
         {planDetails.items.length === 0 ? (
           <View style={styles.emptyCard}>
             <View style={styles.emptyIconWrap}>
@@ -220,6 +232,29 @@ export default function PlanScreen() {
               ))}
             </View>
 
+            {atFreeLimit && (
+              <Pressable
+                onPress={() => openPaywall('plan_limit')}
+                style={({ pressed }) => [
+                  styles.upsellCard,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <View style={styles.upsellIconWrap}>
+                  <Sparkles size={18} color={colors.primary} strokeWidth={2.2} />
+                </View>
+                <View style={styles.upsellBody}>
+                  <Text style={styles.upsellTitle}>
+                    Využit 1 z 1 receptu zdarma
+                  </Text>
+                  <Text style={styles.upsellSubtitle}>
+                    Odemkni celý týdenní plán i chytrý nákup na 7 dní zdarma.
+                  </Text>
+                </View>
+                <ChevronRight size={18} color={colors.primary} />
+              </Pressable>
+            )}
+
             <Pressable
               onPress={() => router.navigate('/nakup' as any)}
               style={({ pressed }) => [
@@ -235,7 +270,7 @@ export default function PlanScreen() {
           </>
         )}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -244,6 +279,17 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
+  headerActionBtn: {
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs + 3,
+    borderRadius: radii.pill,
+  },
+  headerActionText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.white,
+  },
   content: {
     padding: spacing.lg,
     gap: spacing.lg,
@@ -251,21 +297,6 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.72,
-  },
-  headerRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: '800',
-    color: colors.textPrimary,
-  },
-  clearText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: colors.danger,
   },
   emptyCard: {
     backgroundColor: colors.surface,
@@ -413,6 +444,36 @@ const styles = StyleSheet.create({
     backgroundColor: '#FEE2E2',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  upsellCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    backgroundColor: colors.primarySoft,
+    borderRadius: radii.lg,
+    padding: spacing.md + 2,
+  },
+  upsellIconWrap: {
+    width: 38,
+    height: 38,
+    borderRadius: radii.md,
+    backgroundColor: colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  upsellBody: {
+    flex: 1,
+    gap: 2,
+  },
+  upsellTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: colors.primary,
+  },
+  upsellSubtitle: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.textPrimary,
   },
   goShoppingBtn: {
     flexDirection: 'row',
